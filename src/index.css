@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-orange: var(--orange);
+  --color-orange-lt: var(--orange-lt);
+  --color-orange-dk: var(--orange-dk);
+  --color-brown: var(--brown);
+  --color-brown-lt: var(--brown-lt);
+  --color-cream: var(--cream);
+  --color-white: var(--white);
+  --color-text-dim: var(--text-dim);
+}
+
+:root {
+  --orange: #E8621A;
+  --orange-lt: #FF8C42;
+  --orange-dk: #B8450E;
+  --brown: #3B2314;
+  --brown-lt: #6B3A22;
+  --cream: #FAF6F1;
+  --white: #FFFFFF;
+  --text-dim: rgba(59, 35, 20, 0.55);
+}
+
+:root.dark {
+  --orange: #FF7D3C;
+  --orange-lt: #FFA673;
+  --orange-dk: #D44E11;
+  --brown: #FAF6F1;
+  --brown-lt: #DBCFBE;
+  --cream: #120804;
+  --white: #1C0F08;
+  --text-dim: rgba(250, 246, 241, 0.55);
+}
+
+/* Custom CSS Overrides for Dark Mode Forms & Elements */
+.dark input, .dark select, .dark textarea {
+  background-color: #160B06 !important;
+  color: #FAF6F1 !important;
+  border-color: rgba(250, 246, 241, 0.12) !important;
+}
+
+.dark input::placeholder, .dark textarea::placeholder {
+  color: rgba(250, 246, 241, 0.35) !important;
+}
+
+.dark input:focus, .dark select:focus, .dark textarea:focus {
+  border-color: var(--orange) !important;
+  box-shadow: 0 0 0 1px var(--orange) !important;
+}
+
+.dark .bg-white {
+  background-color: #1C0F08 !important;
+  border-color: rgba(250, 246, 241, 0.08) !important;
+}
+
+.dark .bg-white\/90 {
+  background-color: rgba(28, 15, 8, 0.9) !important;
+}
+
+.dark .border-brown\/8 {
+  border-color: rgba(250, 246, 241, 0.08) !important;
+}
+
+.dark .border-brown\/15 {
+  border-color: rgba(250, 246, 241, 0.12) !important;
+}
+
+body {
+  @apply bg-cream text-brown font-sans antialiased selection:bg-orange/20 selection:text-orange-dk overflow-x-hidden transition-colors duration-300;
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Thin Scrollbar style */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-orange);
+  border-radius: 2px;
+}
+
+/* Invoice print styling */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  
+  /* Hide sidebar and navigation controls during print */
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
